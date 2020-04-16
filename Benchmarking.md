@@ -8,8 +8,13 @@ rustup run nightly cargo bench --workspace
 
 ## Checking memory usage
 
+To obtain reading of the memory usage (supposing that after running the benchmark the file `target/release/deps/lorawan-bc1aa162cacdfa6f` has been created`).
+
 ```bash
-valgrind --tool=massif target/release/deps/lorawan-bc1aa162cacdfa6f --bench --profile-time 30
+valgrind --tool=massif \
+  target/release/deps/lorawan-bc1aa162cacdfa6f \
+    --bench \
+    --profile-time 30
 ```
 
 Supposing that the _pid_ of the process was `13992`.
